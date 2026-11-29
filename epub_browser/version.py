@@ -1,3 +1,4 @@
+from html import escape
 import json
 import threading
 import time
@@ -78,8 +79,9 @@ class ReleaseLookup:
 
 def render_footer(year, release_api_url=LATEST_RELEASE_API_URL, *, branding=Branding()):
     """Render the shared application footer for every generated page."""
-    product = (f'<span>{branding.name_text}</span>' if branding.name
-               else '<span data-i18n="footer.product">EPUB Library</span>')
+    params = escape(json.dumps({"brand": branding.name or "EPUB Browser"}), quote=True)
+    product = f"<span data-i18n=\"footer.product\" data-i18n-params='{params}'>{branding.name_text}</span>"
+
     if branding.hide_version_info:
         return f'<footer class="eb-footer" data-id="eb-footer"><p>{product} &copy; {year}</p></footer>'
     return f"""<footer class="eb-footer" data-id="eb-footer" data-version-check data-current-version="{VERSION}" data-release-api="{release_api_url}">

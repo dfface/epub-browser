@@ -457,13 +457,13 @@ class AssetPublisherTests(unittest.TestCase):
             japanese = json.loads(Path(output, "assets", "manifest.ja.json").read_text(encoding="utf-8"))
             self.assertEqual(english["lang"], "en")
             self.assertEqual(chinese["lang"], "zh-CN")
-            self.assertEqual(chinese["description"], "私人 EPUB 阅读器与静态站点生成器")
+            self.assertEqual(chinese["description"], "EPUB Browser - 基于网页的私人阅读器")
             self.assertEqual(traditional["lang"], "zh-TW")
-            self.assertEqual(traditional["description"], "私人 EPUB 閱讀器與靜態網站產生器")
+            self.assertEqual(traditional["description"], "EPUB Browser - 基於網頁的私人閱讀器")
             self.assertEqual(korean["lang"], "ko")
-            self.assertEqual(korean["description"], "개인용 EPUB 리더 및 정적 사이트 생성기")
+            self.assertEqual(korean["description"], "EPUB Browser - 웹 기반 개인 리더")
             self.assertEqual(japanese["lang"], "ja")
-            self.assertEqual(japanese["description"], "個人用 EPUB リーダー兼静的サイトジェネレーター")
+            self.assertEqual(japanese["description"], "EPUB Browser - ウェブベースの個人用リーダー")
             for locale in SUPPORTED_LOCALES:
                 localized = json.loads(Path(output, "assets", f"manifest.{locale}.json").read_text(encoding="utf-8"))
                 self.assertEqual(localized["lang"], locale)
@@ -546,7 +546,7 @@ class AssetPublisherTests(unittest.TestCase):
             json.dumps(
                 {
                     "lang": "zh-CN",
-                    "description": "私人 EPUB 阅读器与静态站点生成器",
+                    "description": "EPUB Browser - 基于网页的私人阅读器",
                     "icons": [{"src": "/assets/icon-192.png"}],
                 },
                 ensure_ascii=False,
@@ -554,9 +554,9 @@ class AssetPublisherTests(unittest.TestCase):
             encoding="utf-8",
         )
         for locale, description in (
-            ("zh-TW", "私人 EPUB 閱讀器與靜態網站產生器"),
-            ("ko", "개인용 EPUB 리더 및 정적 사이트 생성기"),
-            ("ja", "個人用 EPUB リーダー兼静的サイトジェネレーター"),
+            ("zh-TW", "EPUB Browser - 基於網頁的私人閱讀器"),
+            ("ko", "EPUB Browser - 웹 기반 개인 리더"),
+            ("ja", "EPUB Browser - ウェブベースの個人用リーダー"),
         ):
             (root / f"manifest.{locale}.json").write_text(
                 json.dumps({

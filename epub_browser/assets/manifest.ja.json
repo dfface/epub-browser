@@ -1,7 +1,7 @@
 {
     "name": "EPUB Browser",
     "short_name": "EPUB Browser",
-    "description": "個人用 EPUB リーダー兼静的サイトジェネレーター",
+    "description": "EPUB Browser - A web-based personal reader",
     "start_url": "/index.html",
     "display": "standalone",
     "background_color": "#f4f0e6",

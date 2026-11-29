@@ -2428,8 +2428,8 @@ class AdminAccountTests(unittest.TestCase):
         self.assertEqual(asset.status_code, 200)
         self.assertEqual(asset.headers["content-type"], "image/png")
         login = anonymous.get("/login").text
-        self.assertIn('<p><span>North &amp; South</span> &copy;', login)
-        self.assertNotIn('data-i18n="footer.product"', login)
+        self.assertIn('North &amp; South</span> &copy;', login)
+        self.assertIn('data-i18n="footer.product"', login)
         self.assertNotIn('data-version-check', login)
         self.assertNotIn('data-i18n="footer.poweredBy"', login)
         self.assertNotIn('data-version-update', login)

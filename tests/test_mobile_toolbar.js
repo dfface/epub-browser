@@ -24,3 +24,14 @@ test('new toolbar controls get their default neighbors and corrupt preferences r
     assert.deepEqual(createOrderModel(storage(saved), ['home', 'settings']).order(), ['home', 'settings']);
   }
 });
+test('hidden controls persist and resetting restores access to every control', () => {
+  const store = storage();
+  const defaults = ['home', 'search', 'mobileSettingsBtn'];
+  const model = createOrderModel(store, defaults);
+  model.setVisible('search', false);
+  model.setVisible('mobileSettingsBtn', false);
+  assert.equal(createOrderModel(store, defaults).visible('search'), false);
+  assert.equal(model.visible('mobileSettingsBtn'), true);
+  model.reset();
+  assert.equal(createOrderModel(store, defaults).visible('search'), true);
+});
