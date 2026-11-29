@@ -1,7 +1,7 @@
 {
     "name": "EPUB Browser",
     "short_name": "EPUB Browser",
-    "description": "개인용 EPUB 리더 및 정적 사이트 생성기",
+    "description": "EPUB Browser - A web-based personal reader",
     "start_url": "/index.html",
     "display": "standalone",
     "background_color": "#f4f0e6",

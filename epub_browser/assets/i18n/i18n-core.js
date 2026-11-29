@@ -227,7 +227,8 @@
         if (root.console && root.console.warn) root.console.warn('Missing i18n key:', key);
         return key;
       }
-      return interpolate(selected, params || {});
+      var brand = root.document && root.document.querySelector && root.document.querySelector('meta[name="application-name"]');
+      return interpolate(selected, Object.assign({ brand: brand ? brand.content : 'EPUB Browser' }, params || {}));
     }
 
     function formatDate(value, options) {

@@ -12,6 +12,7 @@ from pathlib import Path
 
 from .locales import SUPPORTED_LOCALES
 from .branding import Branding
+from .i18n_bundles import get_bundle
 from .urls import SiteURLs
 
 
@@ -304,4 +305,6 @@ def rewrite_asset_urls(html: str, published: PublishedAssets) -> str:
 def apply_manifest_branding(manifest, branding):
     if branding.name:
         manifest.update(name=branding.name, short_name=branding.name)
+    description = get_bundle(manifest.get('lang', 'en'))['library.description']
+    manifest['description'] = description.replace('{brand}', branding.name or 'EPUB Browser')
     return manifest

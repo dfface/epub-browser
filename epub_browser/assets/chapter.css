@@ -2524,8 +2524,9 @@ html[data-reader-text-alignment="justify"] :is(#eb-content, .eb-content) :is(p, 
 .mobile-toolbar-order-row {
     display: flex;
     align-items: center;
-    gap: 8px;
-    min-height: 48px;
+    gap: 6px;
+    min-height: 56px;
+    padding-block: 4px;
     border-bottom: 1px solid var(--border);
     background: var(--card-bg);
     color: var(--text);
@@ -2535,9 +2536,10 @@ html[data-reader-text-alignment="justify"] :is(#eb-content, .eb-content) :is(p, 
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 32px;
+    width: 44px;
     min-height: 44px;
     flex-shrink: 0;
+    color: var(--muted-text, var(--text));
     cursor: grab;
     touch-action: none;
     font-size: 1.3rem;
@@ -2547,16 +2549,79 @@ html[data-reader-text-alignment="justify"] :is(#eb-content, .eb-content) :is(p, 
     flex-shrink: 0;
     width: 44px;
     min-height: 44px;
-    border: 1px solid var(--border);
+    border: 0;
     border-radius: 6px;
-    background: var(--card-bg);
+    background: transparent;
     color: var(--text);
     cursor: pointer;
-    font-size: 1.1rem;
+    font-size: 1rem;
 }
 .mobile-toolbar-move:disabled { opacity: .4; cursor: not-allowed; }
 .mobile-toolbar-move:focus-visible,
 .mobile-toolbar-order-toggle:focus-visible {
     outline: 2px solid var(--text);
     outline-offset: 2px;
+}
+
+.mobile-controls > .toolbar-user-hidden { display: none !important; }
+
+/* Toolbar customization: quiet ordering actions and theme-aware visibility switches. */
+.mobile-toolbar-order-row > i { flex: 0 0 18px; text-align: center; }
+.mobile-toolbar-order-row:last-child { border-bottom: 0; }
+.mobile-toolbar-order-name { line-height: 1.4; }
+.mobile-toolbar-required { display: block; font-size: .75rem; color: var(--text); opacity: .7; }
+.mobile-toolbar-visibility,
+.mobile-toolbar-locked {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    flex: 0 0 44px;
+    min-height: 44px;
+    margin: 0;
+}
+.mobile-toolbar-visibility { cursor: pointer; }
+.mobile-toolbar-visibility input[type="checkbox"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    clip-path: inset(50%);
+    overflow: hidden;
+}
+.mobile-toolbar-visibility-track {
+    box-sizing: border-box;
+    position: relative;
+    width: 36px;
+    height: 22px;
+    border: 1px solid var(--text);
+    border-radius: 22px;
+    background: var(--card-bg);
+}
+.mobile-toolbar-visibility-track::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 3px;
+    inset-inline-start: 3px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--text);
+}
+.mobile-toolbar-visibility input:checked + .mobile-toolbar-visibility-track { background: var(--button-bg); border-color: var(--button-bg); }
+.mobile-toolbar-visibility input:checked + .mobile-toolbar-visibility-track::after {
+    inset-inline-start: 17px;
+    background: white;
+}
+.mobile-toolbar-visibility:has(input:focus-visible) {
+    outline: 2px solid var(--text);
+    outline-offset: 1px;
+    border-radius: 6px;
+}
+@media (hover: hover) {
+    .mobile-toolbar-move:hover:not(:disabled) { background: var(--hover); }
+}
+@media (max-width: 380px) {
+    .mobile-toolbar-order-row { gap: 4px; }
+    .mobile-toolbar-drag-handle { display: none; }
 }

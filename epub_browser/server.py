@@ -4667,7 +4667,7 @@ window.location.assign(payload.redirect||'/');
         locale = resolve_request_locale(request)
 
         def _render_docs():
-            docs = render_api_docs(public_api_operations(), openapi_document(), locale=locale)
+            docs = render_api_docs(public_api_operations(), openapi_document(), locale=locale, branding=current_branding())
             try:
                 return rewrite_asset_urls(docs, current_published_assets())
             except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError):

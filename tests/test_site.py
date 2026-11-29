@@ -13,6 +13,18 @@ from epub_browser.urls import SiteURLs
 
 
 class SitePublicationTests(unittest.TestCase):
+    def test_custom_brand_description_is_shared_by_ssg_server_and_manifests(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            assets = AssetPublisher(Path("epub_browser/assets"), root).publish(site_name='My <Reader>')
+            for mode in ('ssg', 'server'):
+                publish_library_shell(root, (), assets, SiteURLs(), deployment_mode=mode)
+                html = (root / 'index.html').read_text(encoding='utf-8')
+                self.assertIn('My &lt;Reader&gt; - A web-based personal reader', html)
+                self.assertNotIn('library-overview-kicker', html)
+            manifest = json.loads((root / 'assets/manifest.zh-CN.json').read_text(encoding='utf-8'))
+            self.assertEqual(manifest['description'], 'My <Reader> - 基于网页的私人阅读器')
+
     def test_publish_library_shell_writes_sorted_metadata_and_base_paths(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

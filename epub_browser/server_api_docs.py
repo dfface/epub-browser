@@ -1,5 +1,7 @@
 """Render the authenticated Server OpenAPI reference."""
 
+from .branding import Branding
+
 import html
 import json
 import shlex
@@ -178,7 +180,7 @@ def _operation_markup(operation, contract, schemas, bundle):
     )
 
 
-def render_api_docs(operations, document, locale=None):
+def render_api_docs(operations, document, locale=None, branding=Branding()):
     bundle = {**get_bundle("en"), **get_bundle(locale or "en")}
     paths = document["paths"]
     schemas = document["components"]["schemas"]
@@ -237,7 +239,7 @@ def render_api_docs(operations, document, locale=None):
 </header>
 <main class="api-shell">
     <section class="api-hero" aria-labelledby="apiDocsTitle">
-        <div class="api-hero-copy"><p class="api-eyebrow"><span>OpenAPI 3.1</span><span data-i18n="apiDocs.authBadge">Bearer PAT authentication</span></p><h1 id="apiDocsTitle" data-i18n="apiDocs.title">Build with your EPUB library</h1><p data-i18n="apiDocs.intro">Read books and chapters, sync personal reading data, or inspect account data with an administrator token.</p><div class="api-hero-actions"><a class="api-primary-action" href="/openapi.json" download><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 20h14"/></svg><span data-i18n="apiDocs.download">Download OpenAPI JSON</span></a><a class="api-secondary-action" href="#apiEndpointExplorer" data-i18n="apiDocs.browse">Browse endpoints</a></div></div>
+        <div class="api-hero-copy"><p class="api-eyebrow"><span>OpenAPI 3.1</span><span data-i18n="apiDocs.authBadge">Bearer PAT authentication</span></p><h1 id="apiDocsTitle" data-i18n="apiDocs.title">EPUB Browser - A web-based personal reader</h1><p data-i18n="apiDocs.intro">Read books and chapters, sync personal reading data, or inspect account data with an administrator token.</p><div class="api-hero-actions"><a class="api-primary-action" href="/openapi.json" download><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 20h14"/></svg><span data-i18n="apiDocs.download">Download OpenAPI JSON</span></a><a class="api-secondary-action" href="#apiEndpointExplorer" data-i18n="apiDocs.browse">Browse endpoints</a></div></div>
         <aside class="api-hero-facts" aria-label="API details" data-i18n-aria-label="apiDocs.details"><div><span data-i18n="apiDocs.basePath">Base path</span><code dir="ltr">/api/v1</code></div><div><span data-i18n="apiDocs.format">Format</span><strong>JSON</strong></div><div><span data-i18n="apiDocs.operations">Operations</span><strong>{count}</strong></div></aside>
     </section>
     <section class="api-quickstart" aria-labelledby="apiQuickstartTitle">
@@ -264,6 +266,8 @@ def render_api_docs(operations, document, locale=None):
         navigation="".join(navigation),
         sections="".join(sections),
     )
+    api_docs_html = api_docs_html.replace('</head>', branding.icon() + '</head>')
+    api_docs_html = api_docs_html.replace('EPUB Browser - A web-based personal reader', branding.name_text + ' - A web-based personal reader')
     return api_docs_html.replace(
         '<script src="/assets/i18n.js" defer></script>',
         render_i18n_bootstrap(

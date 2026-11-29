@@ -230,16 +230,23 @@
         var key = prefix(owner).concat([book.id]);
         var entry = {
             id: book.id, title: book.title, format: book.format, token: String(Date.now()) + ':' + Math.random(),
-            version: cacheVersion(stamp), size: 0, complete: false, updated: Date.now()
+            version: cacheVersion(stamp), total: book.format === 'pdf' ? 2 : book.count + 1, size: 0, complete: false, updated: Date.now()
         };
         if (signal.aborted) throw Error('cancelled');
-        await transaction('readwrite', function(books, content) {
+        await transaction('readwrite', async function(books, content) {
+            var previous = await requestResult(books.get(key));
+            if (previous && previous.version === entry.version && previous.format === book.format && previous.parts) {
+                entry = Object.assign({}, previous, { token: entry.token, complete: false });
+            } else {
+                entry.parts = [];
+                content.delete(range(key));
+            }
             books.put(entry, key);
-            content.delete(range(key));
         });
 
         async function savePart(part, url, decode) {
             if (signal.aborted) throw Error('cancelled');
+            if (entry.parts.indexOf(part) !== -1) return;
             var result = await download(url, signal);
             if (server() && result.headers.get('X-Book-Content-Version') !== stamp) throw Error('version');
             var payload = await decode(result);
@@ -250,13 +257,15 @@
                 if (signal.aborted) throw Error('cancelled');
                 if (!current || current.token !== entry.token) throw Error('cancelled');
                 entry.size += bytes;
+                entry.parts.push(part);
+                entry.updated = Date.now();
                 content.put(payload, key.concat([part]));
                 books.put(entry, key);
             });
         }
 
         var count = book.format === 'pdf' ? 2 : book.count + 1;
-        var completed = 0;
+        var completed = entry.parts.length;
         try {
             onProgress(completed, count, entry.size);
             var toc = 'toc.json';
@@ -265,14 +274,16 @@
                 if (!Array.isArray(data)) throw Error('download');
                 return JSON.stringify(data);
             });
-            onProgress(++completed, count, entry.size);
+            completed = entry.parts.length;
+            onProgress(completed, count, entry.size);
             if (book.format === 'pdf') {
                 await savePart('pdf', documentURL(book), function(result) {
                     return pdfBlob(result, function(size, fraction) {
                         onProgress(completed, count, entry.size + size, fraction);
                     });
                 });
-                onProgress(++completed, count, entry.size);
+                completed = entry.parts.length;
+                onProgress(completed, count, entry.size);
             } else {
                 // Keep memory and server load bounded even for very long books.
                 for (var i = 0; i < book.count; i++) {
@@ -281,7 +292,8 @@
                     await savePart(file, bookURL(book, file), async function(result) {
                         return snapshot(await result.text(), book, downloadedIndex, stamp);
                     });
-                    onProgress(++completed, count, entry.size);
+                    completed = entry.parts.length;
+                    onProgress(completed, count, entry.size);
                 }
             }
             if (await version(book, owner, signal) !== stamp) throw Error('version');
@@ -295,7 +307,7 @@
             });
             return entry;
         } catch (error) {
-            await removeForOwner(book.id, owner, entry.token).catch(function() {});
+            // Keep committed parts for a later retry of this content version.
             throw error;
         }
     }

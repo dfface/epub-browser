@@ -75,7 +75,7 @@ class Branding:
     def icon(self, *, optional=False):
         if optional and not self.favicon:
             return ''
-        return f'<link rel="icon" type="image/png" href="{escape(self.favicon or DEFAULT_FAVICON)}">'
+        return f'<meta name="application-name" content="{self.name_text}"><link rel="icon" type="image/png" href="{escape(self.favicon or DEFAULT_FAVICON)}">'
 
     @property
     def touch_icon(self):

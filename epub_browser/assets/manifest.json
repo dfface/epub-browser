@@ -1,7 +1,7 @@
 {
     "name": "EPUB Browser",
     "short_name": "EPUB Browser",
-    "description": "A personal EPUB reader and static-site generator",
+    "description": "EPUB Browser - A web-based personal reader",
     "start_url": "/index.html",
     "display": "standalone",
     "background_color": "#f4f0e6",

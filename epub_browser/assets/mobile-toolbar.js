@@ -16,6 +16,9 @@
     function createOrderModel(storage, defaults) {
         var saved;
         try { saved = JSON.parse(storage.getItem(KEY)); } catch (error) {}
+        var hidden;
+        try { hidden = JSON.parse(storage.getItem('mobileToolbarHidden')); } catch (_) {}
+        hidden = Array.isArray(hidden) ? hidden.filter(function(id) { return defaults.indexOf(id) !== -1 && id !== 'mobileSettingsBtn'; }) : [];
         var order = Array.isArray(saved) ? saved.filter(function(id, index) {
             return typeof id === 'string' && defaults.indexOf(id) !== -1 && saved.indexOf(id) === index;
         }) : [];
@@ -27,6 +30,13 @@
         function save() { storage.setItem(KEY, JSON.stringify(order)); }
         return {
             order: function() { return order.slice(); },
+            visible: function(id) { return hidden.indexOf(id) === -1; },
+            setVisible: function(id, visible) {
+                if (id === 'mobileSettingsBtn' || defaults.indexOf(id) === -1) return;
+                hidden = hidden.filter(function(item) { return item !== id; });
+                if (!visible) hidden.push(id);
+                storage.setItem('mobileToolbarHidden', JSON.stringify(hidden));
+            },
             move: function(id, direction, visible) {
                 var index = visible.indexOf(id);
                 var other = visible[index + direction];
@@ -44,7 +54,7 @@
                 order = order.map(function(id) { return ids.indexOf(id) !== -1 ? remaining.shift() : id; });
                 save();
             },
-            reset: function() { order = defaults.slice(); storage.removeItem(KEY); }
+            reset: function() { order = defaults.slice(); hidden = []; storage.removeItem(KEY); storage.removeItem('mobileToolbarHidden'); }
         };
     }
 
@@ -63,7 +73,7 @@
         function apply() {
             model.order().forEach(function(id) {
                 var node = controls.find(function(item) { return item.id === id; });
-                if (node) toolbar.appendChild(node);
+                if (node) { node.classList.toggle('toolbar-user-hidden', !model.visible(id)); toolbar.appendChild(node); }
             });
         }
         function editable() {
@@ -103,6 +113,38 @@
                     row.appendChild(copy);
                 }
                 row.appendChild(name);
+                if (node.id === 'mobileSettingsBtn') {
+                    var required = doc.createElement('small');
+                    required.className = 'mobile-toolbar-required';
+                    required.textContent = text('settings.toolbarRequired');
+                    name.appendChild(required);
+                    var lock = doc.createElement('span');
+                    lock.className = 'mobile-toolbar-locked';
+                    lock.setAttribute('aria-hidden', 'true');
+                    var lockIcon = doc.createElement('i');
+                    lockIcon.className = 'fas fa-lock';
+                    lock.appendChild(lockIcon);
+                    row.appendChild(lock);
+                } else {
+                    var visibilityLabel = doc.createElement('label');
+                    visibilityLabel.className = 'mobile-toolbar-visibility';
+                    var visibility = doc.createElement('input');
+                    visibility.type = 'checkbox';
+                    visibility.setAttribute('role', 'switch');
+                    visibility.checked = model.visible(node.id);
+                    visibility.setAttribute('aria-label', text('settings.toolbarVisible', { name: label(node) }));
+                    var track = doc.createElement('span');
+                    track.className = 'mobile-toolbar-visibility-track';
+                    track.setAttribute('aria-hidden', 'true');
+                    visibility.addEventListener('change', function() {
+                        model.setVisible(node.id, visibility.checked);
+                        row.classList.toggle('is-user-hidden', !visibility.checked);
+                        apply();
+                    });
+                    visibilityLabel.append(visibility, track);
+                    row.appendChild(visibilityLabel);
+                }
+                row.classList.toggle('is-user-hidden', !model.visible(node.id));
                 [-1, 1].forEach(function(direction) {
                     var button = doc.createElement('button');
                     var key = direction === -1 ? 'settings.toolbarMoveUp' : 'settings.toolbarMoveDown';

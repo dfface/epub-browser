@@ -4,6 +4,7 @@
     var cache = root.EpubBrowserBookCache;
     var i18n = root.EpubBrowserI18n;
     var generation = 0;
+    var jobs = new Map();
     var closeButton;
 
     function element(tag, className) {
@@ -80,16 +81,28 @@
         var controller;
         var owner;
         var local = false;
+        var actionState;
 
         function draw(key, params) {
             if (generation !== view) return;
             stateText(status, key, params);
-            progress.hidden = !controller;
-            closeButton.disabled = Boolean(controller);
+            progress.hidden = !controller || controller.signal.aborted;
+
+            // Progress can update between pointerdown and pointerup. Keep the
+            // running task's button mounted so its click and focus survive.
+            var nextActionState = controller || key + ':' + local;
+            if (actionState === nextActionState) return;
+            actionState = nextActionState;
             var focusWasHere = actions.contains(document.activeElement);
             actions.replaceChildren();
             if (controller) {
-                actions.appendChild(button('cancel', function() { controller.abort(); }));
+                var cancel = button('cancel', function() {
+                    cancel.disabled = true;
+                    controller.abort();
+                    progress.hidden = true;
+                    stateText(status, 'cancelled');
+                });
+                actions.appendChild(cancel);
             } else {
                 if (key !== 'saved') actions.appendChild(button(key === 'error' || key === 'quota' ? 'retry' : 'save', save, 'app-dialog-confirm'));
                 if (local) actions.appendChild(button('remove', function() {
@@ -99,30 +112,51 @@
             if (focusWasHere) (actions.firstElementChild || closeButton).focus();
         }
 
+        function attach(job) {
+            controller = job.controller;
+            job.notify = function() {
+                if (generation !== view) return;
+                controller = job.controller;
+                local = job.local;
+                draw(job.key, job.params);
+                if (job.progress) {
+                    progress.max = job.progress.total;
+                    if (job.progress.fraction === null) progress.removeAttribute('value');
+                    else progress.value = job.progress.done + (job.progress.fraction || 0);
+                }
+            };
+            job.notify();
+        }
+
         async function save() {
-            controller = new AbortController();
-            var signal = controller.signal;
+            var id = owner + ':' + book.id;
+            if (jobs.has(id) && jobs.get(id).controller) { attach(jobs.get(id)); return; }
+            var job = { controller: new AbortController(), key: 'starting', local: local };
+            jobs.set(id, job);
+            var signal = job.controller.signal;
             progress.removeAttribute('value');
-            draw('starting');
+            attach(job);
             try {
                 var entry = await cache.save(book, signal, function(done, total, size, fraction) {
-                    if (generation !== view) return;
-                    progress.max = total;
-                    if (fraction === null) progress.removeAttribute('value');
-                    else progress.value = done + (fraction || 0);
-                    status.removeAttribute('role');
-                    stateText(status, 'downloading', { done: done, total: total, size: bytes(size) });
+                    if (signal.aborted) return;
+                    job.key = 'downloading';
+                    job.params = { done: done, total: total, size: bytes(size) };
+                    job.progress = { done: done, total: total, fraction: fraction };
+                    job.notify();
                 }, owner);
-                controller = null;
-                local = true;
-                status.setAttribute('role', 'status');
-                draw('saved', { size: bytes(entry.size) });
+                job.local = true;
+                job.key = 'saved';
+                job.params = { size: bytes(entry.size) };
             } catch (error) {
-                controller = null;
-                status.setAttribute('role', 'status');
-                // A failed transfer may have left a previous entry intact.
-                local = (await cache.list(owner).catch(function() { return []; })).some(function(item) { return item.id === book.id; });
-                draw(signal.aborted ? 'cancelled' : storageError(error));
+                // Cancellation must not wait for the authenticated list API:
+                // it can be blocked by the same network failure as the download.
+                job.local = signal.aborted ? job.local || Boolean(job.progress)
+                    : (await cache.list(owner).catch(function() { return []; })).some(function(item) { return item.id === book.id; });
+                job.key = signal.aborted ? 'cancelled' : storageError(error);
+                job.params = undefined;
+            } finally {
+                job.controller = null;
+                job.notify();
             }
         }
 
@@ -140,10 +174,12 @@
             owner = current;
             return cache.inspect(book, owner);
         }).then(function(entry) {
+            var job = jobs.get(owner + ':' + book.id);
+            if (job && job.controller) { attach(job); return; }
             local = Boolean(entry);
             if (!entry) draw('help');
             else if (entry.current) draw('saved', { size: bytes(entry.size) });
-            else draw(entry.complete ? 'outdated' : 'partial');
+            else draw(entry.complete ? 'outdated' : 'partial', { done: (entry.parts || []).length, total: book.format === 'pdf' ? 2 : book.count + 1, size: bytes(entry.size) });
         }).catch(function(error) { draw(storageError(error)); });
     }
 
@@ -190,7 +226,7 @@
                     detail.textContent = entry.format.toUpperCase() + ' · ' + bytes(entry.size) + ' · ' + date;
                     if (!entry.complete) {
                         var partial = element('span');
-                        stateText(partial, 'partial');
+                        stateText(partial, 'partial', { done: (entry.parts || []).length, total: entry.total || '?', size: bytes(entry.size) });
                         detail.append(' · ', partial);
                     }
                     info.append(name, detail);

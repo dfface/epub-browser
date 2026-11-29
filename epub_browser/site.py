@@ -959,7 +959,7 @@ def render_library_shell(
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#244548">
-<meta name="description" content="EPUB Library - A web-based EPUB reader" data-i18n-content="library.description">
+<meta name="description" content="{site_name} - A web-based personal reader" data-i18n-content="library.description">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="{site_name}">
@@ -1010,7 +1010,6 @@ def render_library_shell(
     <div class="container">
     <section class="library-overview" aria-labelledby="libraryHeading">
         <div>
-            <p class="library-overview-kicker">{{site_brand}}</p>
             <h1 id="libraryHeading" data-i18n="library.title">Library</h1>
         </div>
         <div class="library-summary" aria-label="Library information" data-i18n-aria-label="library.information">

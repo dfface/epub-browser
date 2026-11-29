@@ -1,7 +1,7 @@
 {
     "name": "EPUB Browser",
     "short_name": "EPUB Browser",
-    "description": "私人 EPUB 閱讀器與靜態網站產生器",
+    "description": "EPUB Browser - 基於網頁的私人閱讀器",
     "start_url": "/index.html",
     "display": "standalone",
     "background_color": "#f4f0e6",
