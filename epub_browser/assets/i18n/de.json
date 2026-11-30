@@ -1730,5 +1730,10 @@
   "bookCache.confirmClear": "Alle Buchcaches auf diesem Gerät löschen?",
   "bookCache.cleared": "Alle Buchcaches wurden gelöscht.",
   "settings.toolbarVisible": "{name} anzeigen",
-  "settings.toolbarRequired": "Immer sichtbar"
+  "settings.toolbarRequired": "Immer sichtbar",
+  "settings.gestureBehavior": "Gesten",
+  "settings.scrollNextChapter": "Am Ende erneut scrollen, um das nächste Kapitel zu öffnen",
+  "settings.scrollNextChapterHelp": "Im Einzelkapitel-Scrollmodus am Ende kurz pausieren, dann erneut nach unten scrollen oder nach oben wischen. Wird in diesem Browser gespeichert.",
+  "settings.scrollPreviousChapter": "Am Anfang erneut scrollen, um das vorherige Kapitel zu öffnen",
+  "settings.scrollPreviousChapterHelp": "Im Einzelkapitel-Scrollmodus oben erneut nach oben scrollen oder nach unten wischen, um das Ende des vorherigen Kapitels zu öffnen. Wird in diesem Browser gespeichert."
 }

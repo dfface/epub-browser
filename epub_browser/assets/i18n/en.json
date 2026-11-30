@@ -1730,5 +1730,10 @@
   "bookCache.confirmClear": "Clear all book caches on this device?",
   "bookCache.cleared": "Book caches cleared.",
   "settings.toolbarVisible": "Show {name}",
-  "settings.toolbarRequired": "Always shown"
+  "settings.toolbarRequired": "Always shown",
+  "settings.gestureBehavior": "Gesture behavior",
+  "settings.scrollNextChapter": "Scroll again at the bottom to open the next chapter",
+  "settings.scrollNextChapterHelp": "In single-chapter scrolling mode, pause at the bottom, then scroll down again or swipe up to open the next chapter. Saved in this browser.",
+  "settings.scrollPreviousChapter": "Scroll again at the top to open the previous chapter",
+  "settings.scrollPreviousChapterHelp": "In single-chapter scrolling mode, scroll up again at the top or swipe down to open the end of the previous chapter. Saved in this browser."
 }

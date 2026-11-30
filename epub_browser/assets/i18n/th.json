@@ -1730,5 +1730,10 @@
   "bookCache.confirmClear": "ล้างแคชหนังสือทั้งหมดบนอุปกรณ์นี้หรือไม่",
   "bookCache.cleared": "ล้างแคชหนังสือแล้ว",
   "settings.toolbarVisible": "แสดง {name}",
-  "settings.toolbarRequired": "แสดงเสมอ"
+  "settings.toolbarRequired": "แสดงเสมอ",
+  "settings.gestureBehavior": "การใช้ท่าทาง",
+  "settings.scrollNextChapter": "เลื่อนอีกครั้งที่ด้านล่างเพื่อเปิดบทถัดไป",
+  "settings.scrollNextChapterHelp": "ในโหมดเลื่อนทีละบท ให้หยุดที่ด้านล่าง แล้วเลื่อนลงอีกครั้งหรือปัดขึ้นเพื่อเปิดบทถัดไป บันทึกไว้ในเบราว์เซอร์นี้",
+  "settings.scrollPreviousChapter": "เลื่อนอีกครั้งที่ด้านบนเพื่อเปิดบทก่อนหน้า",
+  "settings.scrollPreviousChapterHelp": "ในโหมดเลื่อนทีละบท ให้เลื่อนขึ้นอีกครั้งหรือปัดลงที่ด้านบนเพื่อเปิดท้ายบทก่อนหน้า บันทึกไว้ในเบราว์เซอร์นี้"
 }

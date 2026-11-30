@@ -1730,5 +1730,10 @@
   "bookCache.confirmClear": "Hapus semua cache buku di perangkat ini?",
   "bookCache.cleared": "Semua cache buku telah dihapus.",
   "settings.toolbarVisible": "Tampilkan {name}",
-  "settings.toolbarRequired": "Selalu ditampilkan"
+  "settings.toolbarRequired": "Selalu ditampilkan",
+  "settings.gestureBehavior": "Perilaku gestur",
+  "settings.scrollNextChapter": "Gulir lagi di bagian bawah untuk membuka bab berikutnya",
+  "settings.scrollNextChapterHelp": "Dalam mode gulir satu bab, berhenti sejenak di bagian bawah, lalu gulir ke bawah lagi atau usap ke atas. Disimpan di browser ini.",
+  "settings.scrollPreviousChapter": "Gulir lagi di bagian atas untuk membuka bab sebelumnya",
+  "settings.scrollPreviousChapterHelp": "Dalam mode gulir satu bab, gulir ke atas lagi atau usap ke bawah di bagian atas untuk membuka akhir bab sebelumnya. Disimpan di browser ini."
 }

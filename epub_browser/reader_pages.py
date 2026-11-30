@@ -3245,16 +3245,6 @@ if (!isNaN(kPdfTocSaved)) kPdfTocMark(kPdfTocSaved + 1);
                         <span class="switch-slider"></span>
                         <span class="switch-text" data-i18n="settings.paginationMode">Use page-turning mode</span>
                     </label>
-                    <div class="settings-option-with-tip">
-                        <label class="settings-switch">
-                            <input type="checkbox" id="clickPageToggle" disabled aria-disabled="true">
-                            <span class="switch-slider"></span>
-                            <span class="switch-text" data-i18n="reader.clickToTurn">Click to turn page</span>
-                        </label>
-                        <button type="button" class="settings-info-tip" data-settings-tip data-tip="In page-turning mode, click or tap the left and right sides to turn pages. On mobile, tap the center to show or hide the reading controls. Selecting text, dragging, and long-pressing will not trigger these actions." data-i18n-data-tip="settings.clickPageHelp" aria-label="In page-turning mode, click or tap the left and right sides to turn pages. On mobile, tap the center to show or hide the reading controls. Selecting text, dragging, and long-pressing will not trigger these actions." data-i18n-aria-label="settings.clickPageHelp">
-                            <i class="fas fa-info-circle" aria-hidden="true"></i>
-                        </button>
-                    </div>
                     <label class="settings-switch pagination-incompatible-setting">
                         <input type="checkbox" id="continuousScrollToggle">
                         <span class="switch-slider"></span>
@@ -3276,6 +3266,39 @@ if (!isNaN(kPdfTocSaved)) kPdfTocMark(kPdfTocSaved + 1);
                             </label>
                         </div>
                         <span id="continuousScrollDirectionHelp" class="reader-setting-help" data-i18n="settings.continuousScrollDirectionHelp">Both directions: automatically loads previous and next chapters. Down only: loads the next chapter; scrolling up only shows content already loaded.</span>
+                    </div>
+                </fieldset>
+                <fieldset class="settings-group reading-settings-section gesture-settings">
+                    <legend class="settings-section-title" data-i18n="settings.gestureBehavior">Gesture behavior</legend>
+                    <div class="settings-option-with-tip">
+                        <label class="settings-switch">
+                            <input type="checkbox" id="clickPageToggle" disabled aria-disabled="true">
+                            <span class="switch-slider"></span>
+                            <span class="switch-text" data-i18n="reader.clickToTurn">Click to turn page</span>
+                        </label>
+                        <button type="button" class="settings-info-tip" data-settings-tip data-tip="In page-turning mode, click or tap the left and right sides to turn pages. On mobile, tap the center to show or hide the reading controls. Selecting text, dragging, and long-pressing will not trigger these actions." data-i18n-data-tip="settings.clickPageHelp" aria-label="In page-turning mode, click or tap the left and right sides to turn pages. On mobile, tap the center to show or hide the reading controls. Selecting text, dragging, and long-pressing will not trigger these actions." data-i18n-aria-label="settings.clickPageHelp">
+                            <i class="fas fa-info-circle" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <div class="settings-option-with-tip">
+                        <label class="settings-switch">
+                            <input type="checkbox" id="scrollNextChapterToggle" checked>
+                            <span class="switch-slider"></span>
+                            <span class="switch-text" data-i18n="settings.scrollNextChapter">Scroll again at the bottom to open the next chapter</span>
+                        </label>
+                        <button type="button" class="settings-info-tip" data-settings-tip data-tip="In single-chapter scrolling mode, pause at the bottom, then scroll down again or swipe up to open the next chapter. Saved in this browser." data-i18n-data-tip="settings.scrollNextChapterHelp" aria-label="In single-chapter scrolling mode, pause at the bottom, then scroll down again or swipe up to open the next chapter. Saved in this browser." data-i18n-aria-label="settings.scrollNextChapterHelp">
+                            <i class="fas fa-info-circle" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <div class="settings-option-with-tip">
+                        <label class="settings-switch">
+                            <input type="checkbox" id="scrollPreviousChapterToggle" checked>
+                            <span class="switch-slider"></span>
+                            <span class="switch-text" data-i18n="settings.scrollPreviousChapter">Scroll again at the top to open the previous chapter</span>
+                        </label>
+                        <button type="button" class="settings-info-tip" data-settings-tip data-tip="In single-chapter scrolling mode, scroll up again at the top or swipe down to open the end of the previous chapter. Saved in this browser." data-i18n-data-tip="settings.scrollPreviousChapterHelp" aria-label="In single-chapter scrolling mode, scroll up again at the top or swipe down to open the end of the previous chapter. Saved in this browser." data-i18n-aria-label="settings.scrollPreviousChapterHelp">
+                            <i class="fas fa-info-circle" aria-hidden="true"></i>
+                        </button>
                     </div>
                 </fieldset>
                 <fieldset class="settings-group reading-settings-section display-options-settings">

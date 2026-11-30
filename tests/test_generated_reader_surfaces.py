@@ -44,6 +44,14 @@ class GeneratedReaderSurfaceTests(unittest.TestCase):
                     chapter = (renderer.create_pdf_chapter_template(0, 'document.pdf')
                                if renderer is pdf else
                                renderer.create_chapter_template('<p>One</p>', '', 0, 'One'))
+                    with self.subTest(mode=mode, format=renderer.source_format, setting='gestures'):
+                        self.assertIn('id="scrollNextChapterToggle" checked', chapter)
+                        gestures = chapter.split('data-i18n="settings.gestureBehavior"', 1)[1].split('</fieldset>', 1)[0]
+                        self.assertIn('id="clickPageToggle"', gestures)
+                        self.assertIn('id="scrollNextChapterToggle"', gestures)
+                        self.assertIn('id="scrollPreviousChapterToggle" checked', gestures)
+                        self.assertIn('data-i18n-data-tip="settings.scrollNextChapterHelp"', gestures)
+                        self.assertIn('data-i18n-data-tip="settings.scrollPreviousChapterHelp"', gestures)
                     for page in (renderer.render_index(), chapter):
                         with self.subTest(mode=mode, format=renderer.source_format):
                             self.assertEqual(page.count('id="bookTocToggleAll"'), 1)

@@ -1730,5 +1730,10 @@
   "bookCache.confirmClear": "이 기기의 책 캐시를 모두 삭제할까요?",
   "bookCache.cleared": "책 캐시를 모두 삭제했습니다.",
   "settings.toolbarVisible": "{name} 표시",
-  "settings.toolbarRequired": "항상 표시"
+  "settings.toolbarRequired": "항상 표시",
+  "settings.gestureBehavior": "제스처 동작",
+  "settings.scrollNextChapter": "맨 아래에서 다시 스크롤하여 다음 장 열기",
+  "settings.scrollNextChapterHelp": "단일 장 스크롤 모드에서 맨 아래에서 잠시 멈춘 후 다시 아래로 스크롤하거나 위로 스와이프하세요. 이 브라우저에 저장됩니다.",
+  "settings.scrollPreviousChapter": "맨 위에서 다시 스크롤하여 이전 장 열기",
+  "settings.scrollPreviousChapterHelp": "단일 장 스크롤 모드에서 맨 위에서 다시 위로 스크롤하거나 아래로 스와이프하면 이전 장의 끝으로 이동합니다. 이 브라우저에 저장됩니다."
 }

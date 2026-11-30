@@ -1730,5 +1730,10 @@
   "bookCache.confirmClear": "Kosongkan cache semua buku pada peranti ini?",
   "bookCache.cleared": "Cache buku telah dikosongkan.",
   "settings.toolbarVisible": "Tunjukkan {name}",
-  "settings.toolbarRequired": "Sentiasa dipaparkan"
+  "settings.toolbarRequired": "Sentiasa dipaparkan",
+  "settings.gestureBehavior": "Tingkah laku gerak isyarat",
+  "settings.scrollNextChapter": "Tatal lagi di bahagian bawah untuk membuka bab seterusnya",
+  "settings.scrollNextChapterHelp": "Dalam mod tatal satu bab, berhenti seketika di bahagian bawah, kemudian tatal ke bawah lagi atau leret ke atas. Disimpan dalam pelayar ini.",
+  "settings.scrollPreviousChapter": "Tatal lagi di bahagian atas untuk membuka bab sebelumnya",
+  "settings.scrollPreviousChapterHelp": "Dalam mod tatal satu bab, tatal ke atas lagi atau leret ke bawah di bahagian atas untuk membuka penghujung bab sebelumnya. Disimpan dalam pelayar ini."
 }

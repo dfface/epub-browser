@@ -69,3 +69,21 @@ a.next-chapter[aria-busy="true"],
 #continueReadingBtn[aria-busy="true"] {
     opacity: 0.75;
 }
+
+/* Keep chapter-request feedback visible at either scroll boundary. */
+#chapterNavigationStatus { z-index: 11000; }
+#chapterNavigationLoading::before {
+    content: "";
+    display: inline-block;
+    width: 0.85em;
+    height: 0.85em;
+    margin-inline-end: 0.5em;
+    vertical-align: -0.1em;
+    border: 2px solid var(--border);
+    border-top-color: var(--text);
+    border-radius: 50%;
+    animation: loading-spin 1s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+    #chapterNavigationLoading::before { animation: none; }
+}
