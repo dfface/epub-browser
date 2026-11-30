@@ -1730,5 +1730,10 @@
   "bookCache.confirmClear": "Limpar o cache de todos os livros neste dispositivo?",
   "bookCache.cleared": "Cache de livros limpo.",
   "settings.toolbarVisible": "Mostrar {name}",
-  "settings.toolbarRequired": "Sempre visível"
+  "settings.toolbarRequired": "Sempre visível",
+  "settings.gestureBehavior": "Gestos",
+  "settings.scrollNextChapter": "Role novamente no final para abrir o próximo capítulo",
+  "settings.scrollNextChapterHelp": "No modo de rolagem por capítulo, pause no final e role para baixo novamente ou deslize para cima. Salvo neste navegador.",
+  "settings.scrollPreviousChapter": "Role novamente no topo para abrir o capítulo anterior",
+  "settings.scrollPreviousChapterHelp": "No modo de rolagem por capítulo, role para cima novamente ou deslize para baixo no topo para abrir o final do capítulo anterior. Salvo neste navegador."
 }

@@ -1730,5 +1730,10 @@
   "bookCache.confirmClear": "Vuoi svuotare la cache di tutti i libri su questo dispositivo?",
   "bookCache.cleared": "Cache dei libri svuotata.",
   "settings.toolbarVisible": "Mostra {name}",
-  "settings.toolbarRequired": "Sempre visibile"
+  "settings.toolbarRequired": "Sempre visibile",
+  "settings.gestureBehavior": "Gesti",
+  "settings.scrollNextChapter": "Scorri di nuovo in fondo per aprire il capitolo successivo",
+  "settings.scrollNextChapterHelp": "Nella modalità di scorrimento per capitolo, fermati in fondo, poi scorri di nuovo verso il basso o trascina verso l’alto. Salvato in questo browser.",
+  "settings.scrollPreviousChapter": "Scorri di nuovo in cima per aprire il capitolo precedente",
+  "settings.scrollPreviousChapterHelp": "Nella modalità di scorrimento per capitolo, scorri verso l’alto o trascina verso il basso in cima per aprire la fine del capitolo precedente. Salvato in questo browser."
 }

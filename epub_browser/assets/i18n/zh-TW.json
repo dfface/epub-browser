@@ -1730,5 +1730,10 @@
   "bookCache.confirmClear": "要清除本機所有書籍快取嗎？",
   "bookCache.cleared": "已清除書籍快取。",
   "settings.toolbarVisible": "顯示 {name}",
-  "settings.toolbarRequired": "始終顯示"
+  "settings.toolbarRequired": "始終顯示",
+  "settings.gestureBehavior": "手勢行為",
+  "settings.scrollNextChapter": "觸底後再次捲動進入下一章",
+  "settings.scrollNextChapterHelp": "僅在單章捲動模式下生效。到底部暫停後，再向下捲動或向上滑動進入下一章。設定儲存在此瀏覽器中。",
+  "settings.scrollPreviousChapter": "觸頂後再次捲動進入上一章",
+  "settings.scrollPreviousChapterHelp": "僅在單章捲動模式下生效。在頂部繼續向上捲動或向下滑動，進入上一章末尾。設定儲存在此瀏覽器中。"
 }

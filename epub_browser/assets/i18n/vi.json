@@ -1730,5 +1730,10 @@
   "bookCache.confirmClear": "Xóa bộ nhớ đệm của tất cả sách trên thiết bị này?",
   "bookCache.cleared": "Đã xóa bộ nhớ đệm sách.",
   "settings.toolbarVisible": "Hiển thị {name}",
-  "settings.toolbarRequired": "Luôn hiển thị"
+  "settings.toolbarRequired": "Luôn hiển thị",
+  "settings.gestureBehavior": "Thao tác cử chỉ",
+  "settings.scrollNextChapter": "Cuộn lại ở cuối để mở chương tiếp theo",
+  "settings.scrollNextChapterHelp": "Trong chế độ cuộn một chương, dừng ở cuối rồi cuộn xuống lần nữa hoặc vuốt lên. Được lưu trong trình duyệt này.",
+  "settings.scrollPreviousChapter": "Cuộn lại ở đầu để mở chương trước",
+  "settings.scrollPreviousChapterHelp": "Trong chế độ cuộn một chương, cuộn lên lần nữa hoặc vuốt xuống ở đầu để mở cuối chương trước. Được lưu trong trình duyệt này."
 }

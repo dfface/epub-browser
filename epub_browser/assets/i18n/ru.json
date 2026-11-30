@@ -1730,5 +1730,10 @@
   "bookCache.confirmClear": "Удалить все книги из кеша на этом устройстве?",
   "bookCache.cleared": "Кеш книг очищен.",
   "settings.toolbarVisible": "Показать {name}",
-  "settings.toolbarRequired": "Всегда отображается"
+  "settings.toolbarRequired": "Всегда отображается",
+  "settings.gestureBehavior": "Жесты",
+  "settings.scrollNextChapter": "Повторная прокрутка внизу открывает следующую главу",
+  "settings.scrollNextChapterHelp": "При прокрутке одной главы остановитесь внизу, затем снова прокрутите вниз или проведите вверх. Настройка сохраняется в этом браузере.",
+  "settings.scrollPreviousChapter": "Повторная прокрутка вверху открывает предыдущую главу",
+  "settings.scrollPreviousChapterHelp": "При прокрутке одной главы прокрутите вверх ещё раз или проведите вниз в начале главы, чтобы открыть конец предыдущей. Настройка сохраняется в этом браузере."
 }

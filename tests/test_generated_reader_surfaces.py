@@ -44,6 +44,14 @@ class GeneratedReaderSurfaceTests(unittest.TestCase):
                     chapter = (renderer.create_pdf_chapter_template(0, 'document.pdf')
                                if renderer is pdf else
                                renderer.create_chapter_template('<p>One</p>', '', 0, 'One'))
+                    with self.subTest(mode=mode, format=renderer.source_format, setting='gestures'):
+                        self.assertIn('id="scrollNextChapterToggle" checked', chapter)
+                        gestures = chapter.split('data-i18n="settings.gestureBehavior"', 1)[1].split('</fieldset>', 1)[0]
+                        self.assertIn('id="clickPageToggle"', gestures)
+                        self.assertIn('id="scrollNextChapterToggle"', gestures)
+                        self.assertIn('id="scrollPreviousChapterToggle" checked', gestures)
+                        self.assertIn('data-i18n-data-tip="settings.scrollNextChapterHelp"', gestures)
+                        self.assertIn('data-i18n-data-tip="settings.scrollPreviousChapterHelp"', gestures)
                     for page in (renderer.render_index(), chapter):
                         with self.subTest(mode=mode, format=renderer.source_format):
                             self.assertEqual(page.count('id="bookTocToggleAll"'), 1)
@@ -4396,9 +4404,6 @@ assert.deepEqual(
         ]
         compact_rules = css.split('@media (max-width: 940px)', 1)[1]
         compact_rules = compact_rules.split('@media (max-width: 768px)', 1)[0]
-        mobile_rules = css.split('@media (max-width: 768px)', 1)[1]
-        mobile_rules = mobile_rules.split('@media (max-width: 430px)', 1)[0]
-
         self.assertIn('min-height: 44px;', brand_rules)
         self.assertIn('min-height: 44px;', action_rules)
         self.assertIn('min-height: 44px;', locale_rules)
@@ -4406,10 +4411,61 @@ assert.deepEqual(
             compact_rules,
             r'\.app-nav-action,[^}]*width:\s*44px;',
         )
-        self.assertRegex(
-            mobile_rules,
-            r'\.app-nav-brand\s*\{[^}]*min-height:\s*44px;',
-        )
+        # The base minimum height also applies on mobile; verify the cascade
+        # rather than requiring a duplicate declaration in a media query.
+        chromium = os.environ.get('EPUB_BROWSER_CHROMIUM') or shutil.which('chromium')
+        if not chromium:
+            candidate = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+            chromium = candidate if Path(candidate).exists() else None
+        if not chromium:
+            self.skipTest('Chromium is needed for navigation touch-target geometry')
+        fixture = ('<style>*{box-sizing:border-box}body{margin:0}' + css + '</style>'
+                   '<nav class="app-nav">'
+                   '<a class="app-nav-brand" href="#"><img class="app-nav-brand-mark" '
+                   'alt="" width="30" height="30"><span>EPUB Browser</span></a>'
+                   '<div class="app-nav-links"><a class="app-nav-link" href="#">Library</a></div>'
+                   '<div class="app-nav-actions"><button class="app-nav-action">Settings</button>'
+                   '<button class="app-nav-action app-nav-locale-toggle">English</button></div>'
+                   '</nav>')
+        script = """
+            Promise.all([941, 940, 769, 768, 431, 430, 390, 320].map(width =>
+                new Promise(resolve => {
+                    const frame = document.createElement('iframe');
+                    frame.style.cssText = `width:${width}px;height:200px;border:0`;
+                    frame.onload = () => {
+                        const doc = frame.contentDocument;
+                        const targets = [...doc.querySelectorAll('a,button')];
+                        resolve({width, targets: targets.map(target => ({
+                            name: target.className,
+                            height: target.getBoundingClientRect().height
+                        }))});
+                    };
+                    frame.srcdoc = FIXTURE;
+                    document.body.appendChild(frame);
+                })
+            )).then(results => {
+                document.body.textContent = JSON.stringify(results);
+            });
+        """.replace('FIXTURE', json.dumps(fixture))
+        with tempfile.TemporaryDirectory() as directory:
+            page = Path(directory, 'touch-targets.html')
+            page.write_text('<body><script>' + script + '</script>', encoding='utf-8')
+            result = subprocess.run([
+                chromium, '--headless', '--no-sandbox', '--disable-gpu',
+                '--user-data-dir=' + str(Path(directory, 'profile')),
+                '--virtual-time-budget=1000', '--dump-dom', page.as_uri(),
+            ], capture_output=True, text=True, timeout=30)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            body = re.search(r'<body>(.*?)</body>', result.stdout, re.S)
+            self.assertIsNotNone(body, result.stdout)
+            measurements = json.loads(body.group(1))
+            self.assertEqual(len(measurements), 8)
+            for measurement in measurements:
+                self.assertEqual(len(measurement['targets']), 4)
+                for target in measurement['targets']:
+                    with self.subTest(width=measurement['width'], target=target['name']):
+                        self.assertGreaterEqual(target['height'], 44)
+
 
     def test_scroll_to_top_visibility_is_driven_by_scroll_state(self):
         css = Path('epub_browser/assets/breadcrumb.css').read_text(encoding='utf-8')

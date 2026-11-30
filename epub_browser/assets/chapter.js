@@ -291,6 +291,95 @@ function initializeChapterBookshelf() {
     return true;
 }
 
+// Only the full reader installs this: the legacy Kindle reader keeps button navigation.
+function installScrollChapterGesture(toggle, active, atBottom, next, previousToggle, atTop, previous) {
+    if (!toggle) return;
+    toggle.checked = localStorage.getItem('scrollNextChapter') !== 'false';
+    if (previousToggle) {
+        previousToggle.checked = localStorage.getItem('scrollPreviousChapter') !== 'false';
+        previousToggle.addEventListener('change', function() {
+            localStorage.setItem('scrollPreviousChapter', String(previousToggle.checked));
+        });
+    }
+    var boundaryDirection = 0;
+    var lastWheel = 0;
+    var bottomSince = null;
+    var bottomDistance = 0;
+    var wheelCooldownUntil = 0;
+    var touch = null;
+    toggle.addEventListener('change', function() {
+        localStorage.setItem('scrollNextChapter', String(toggle.checked));
+    });
+    function allowed(event) {
+        var node = event.target;
+        while (node && node !== document.body && node !== document.documentElement) {
+            if (node.scrollHeight > node.clientHeight + 2 && window.getComputedStyle &&
+                    /auto|scroll/.test(window.getComputedStyle(node).overflowY)) return false;
+            node = node.parentElement;
+        }
+        return active() && !event.defaultPrevented &&
+            !event.target.closest('a, button, input, textarea, select, [contenteditable], [role="dialog"], .modal, .settings-panel, .book-toc-panel, .fancybox__container') &&
+            !(document.querySelector && document.querySelector('[role="dialog"][aria-hidden="false"], .modal.is-visible, .modal.show, dialog[open]'));
+    }
+    function atBoundary(direction) {
+        return direction > 0 ? toggle.checked && atBottom() :
+            previousToggle && previousToggle.checked && atTop();
+    }
+    function navigate(direction) {
+        if (direction > 0) next();
+        else previous();
+    }
+    document.addEventListener('wheel', function(event) {
+        var now = Date.now();
+        var interrupted = now - lastWheel > 500;
+        lastWheel = now;
+        var direction = event.deltaY > 0 ? 1 : -1;
+        if (!allowed(event) || event.ctrlKey || !event.deltaY ||
+                Math.abs(event.deltaY) <= Math.abs(event.deltaX || 0) || !atBoundary(direction)) {
+            bottomSince = null;
+            bottomDistance = 0;
+            return;
+        }
+        if (now < wheelCooldownUntil) return;
+        if (boundaryDirection !== direction || interrupted) {
+            bottomSince = null;
+            bottomDistance = 0;
+            boundaryDirection = direction;
+        }
+        if (bottomSince === null) bottomSince = now;
+        // A continuous wheel stream must spend time at the boundary and travel
+        // further; merely reaching the bottom must not turn the chapter.
+        var pixels = Math.abs(event.deltaY) * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 800 : 1);
+        bottomDistance += pixels;
+        if (now - bottomSince >= 600 && bottomDistance >= 320) {
+            bottomSince = null;
+            bottomDistance = 0;
+            wheelCooldownUntil = now + 1200;
+            navigate(direction);
+        }
+    }, { passive: true });
+    document.addEventListener('touchstart', function(event) {
+        touch = null;
+        if (event.touches.length === 1 && allowed(event)) {
+            touch = { x: event.touches[0].clientX, y: event.touches[0].clientY, bottom: atBoundary(1), top: atBoundary(-1) };
+        }
+    }, { passive: true });
+    document.addEventListener('touchend', function(event) {
+        var start = touch;
+        touch = null;
+        if (!start || !allowed(event) || !event.changedTouches.length) return;
+        var end = event.changedTouches[0];
+        var delta = start.y - end.clientY;
+        var direction = delta > 0 ? 1 : -1;
+        if (Date.now() >= wheelCooldownUntil && Math.abs(delta) > 120 && Math.abs(delta) > Math.abs(start.x - end.clientX) &&
+                (direction > 0 ? start.bottom : start.top) && atBoundary(direction)) {
+            wheelCooldownUntil = Date.now() + 1200;
+            navigate(direction);
+        }
+    }, { passive: true });
+    document.addEventListener('touchcancel', function() { touch = null; }, { passive: true });
+}
+
 function initScript() {
     var i18n = window.EpubBrowserI18n;
     function showLoading() {
@@ -340,6 +429,20 @@ function initScript() {
     
     var isPaginationMode = false;
     var isContinuousScroll = false;
+    installScrollChapterGesture(document.getElementById('scrollNextChapterToggle'), function() {
+        return !isPaginationMode && !isContinuousScroll && !isLoadingChapter && !readerChapterXhr;
+    }, function() {
+        var root = document.scrollingElement || document.documentElement;
+        return root.scrollTop + window.innerHeight >= root.scrollHeight - 2;
+    }, function() {
+        var href = readerChapterHref('.next-chapter');
+        if (href && isDifferentScrollingChapter(href)) return navigateReaderChapter(href, { history: true, gesture: true });
+    }, document.getElementById('scrollPreviousChapterToggle'), function() {
+        return (document.scrollingElement || document.documentElement).scrollTop <= 2;
+    }, function() {
+        var href = readerChapterHref('.prev-chapter');
+        if (href && isDifferentScrollingChapter(href)) return navigateReaderChapter(href, { history: true, scrollEnd: true, gesture: true });
+    });
     var loadPreviousOnScroll = localStorage.getItem('continuousScrollLoadPrevious') !== 'false';
     var currentPage = 0;
     var totalPages = 0;
@@ -1154,7 +1257,7 @@ function initScript() {
             content.setAttribute('tabindex', '-1');
             content.focus({ preventScroll: true });
             if (anchor) anchor.scrollIntoView({ behavior: 'auto', block: 'start' });
-            else window.scrollTo(0, 0);
+            else window.scrollTo(0, target.scrollEnd ? (document.scrollingElement || document.documentElement).scrollHeight : 0);
             if (hasSearchFragment()) scheduleSearchLocate();
         });
     }
@@ -1268,6 +1371,7 @@ function initScript() {
         options = options || {};
         var target = chapterTargetFromUrl(url);
         if (!target) return false;
+        target.scrollEnd = options.scrollEnd === true;
 
         var status = document.getElementById('chapterNavigationStatus');
         var loading = document.getElementById('chapterNavigationLoading');
@@ -1279,6 +1383,7 @@ function initScript() {
             if (readerChapterBusyLink) readerChapterBusyLink.removeAttribute('aria-busy');
             readerChapterBusyLink = null;
             status.hidden = true;
+            content.removeAttribute('aria-busy');
             retry.onclick = null;
         }
         activeReaderChapterRequest += 1;
@@ -1325,13 +1430,16 @@ function initScript() {
             readerChapterBusyLink = options.link;
             readerChapterBusyLink.setAttribute('aria-busy', 'true');
         }
-        readerChapterLoadingTimer = setTimeout(function() {
+        content.setAttribute('aria-busy', 'true');
+        function showChapterLoading() {
             if (requestId !== activeReaderChapterRequest) return;
             status.hidden = false;
             loading.hidden = false;
             error.hidden = true;
             retry.hidden = true;
-        }, 150);
+        }
+        if (options.gesture) showChapterLoading();
+        else readerChapterLoadingTimer = setTimeout(showChapterLoading, 150);
 
         function finish(success) {
             if (requestId !== activeReaderChapterRequest) return;

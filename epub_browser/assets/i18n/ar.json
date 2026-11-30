@@ -1730,5 +1730,10 @@
   "bookCache.confirmClear": "هل تريد مسح التخزين المؤقت لكل الكتب على هذا الجهاز؟",
   "bookCache.cleared": "تم مسح التخزين المؤقت للكتب.",
   "settings.toolbarVisible": "إظهار {name}",
-  "settings.toolbarRequired": "ظاهر دائمًا"
+  "settings.toolbarRequired": "ظاهر دائمًا",
+  "settings.gestureBehavior": "سلوك الإيماءات",
+  "settings.scrollNextChapter": "مرّر مجددًا في الأسفل لفتح الفصل التالي",
+  "settings.scrollNextChapterHelp": "في وضع تمرير فصل واحد، توقف في الأسفل ثم مرّر للأسفل مجددًا أو اسحب لأعلى لفتح الفصل التالي. يُحفظ في هذا المتصفح.",
+  "settings.scrollPreviousChapter": "مرّر مجددًا في الأعلى لفتح الفصل السابق",
+  "settings.scrollPreviousChapterHelp": "في وضع تمرير فصل واحد، مرّر للأعلى مجددًا أو اسحب لأسفل عند البداية لفتح نهاية الفصل السابق. يُحفظ في هذا المتصفح."
 }

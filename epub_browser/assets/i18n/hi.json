@@ -1730,5 +1730,10 @@
   "bookCache.confirmClear": "इस डिवाइस पर सभी किताबों का कैश हटाएँ?",
   "bookCache.cleared": "किताबों का कैश हटा दिया गया।",
   "settings.toolbarVisible": "{name} दिखाएँ",
-  "settings.toolbarRequired": "हमेशा दिखाएँ"
+  "settings.toolbarRequired": "हमेशा दिखाएँ",
+  "settings.gestureBehavior": "जेस्चर व्यवहार",
+  "settings.scrollNextChapter": "अगला अध्याय खोलने के लिए नीचे पहुँचकर फिर स्क्रॉल करें",
+  "settings.scrollNextChapterHelp": "एकल-अध्याय स्क्रॉल मोड में, नीचे रुकें, फिर नीचे स्क्रॉल करें या ऊपर स्वाइप करें। इस ब्राउज़र में सहेजा जाता है।",
+  "settings.scrollPreviousChapter": "पिछला अध्याय खोलने के लिए ऊपर पहुँचकर फिर स्क्रॉल करें",
+  "settings.scrollPreviousChapterHelp": "एकल-अध्याय स्क्रॉल मोड में, ऊपर पहुँचकर फिर ऊपर स्क्रॉल करें या नीचे स्वाइप करें ताकि पिछले अध्याय का अंत खुले। इस ब्राउज़र में सहेजा जाता है।"
 }
