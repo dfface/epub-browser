@@ -21,7 +21,7 @@ for (const mode of ['scrolling', 'pagination', 'continuous']) {
             closeReaderDrawers: restore => drawerClosures.push(restore), updateReaderChapterHistory: () => {},
             scrollToPaginationTarget: t => calls.push(t), scrollToChapterTarget: t => calls.push(t),
             scrollToContinuousChapterTarget: t => calls.push(t),
-            content: {querySelector: () => section}, activeReaderChapterRequest: 0, readerChapterXhr: null,
+            content: {querySelector: () => section, removeAttribute() {}}, activeReaderChapterRequest: 0, readerChapterXhr: null,
             readerChapterLoadingTimer: null, readerChapterBusyLink: null, clearTimeout,
             document: {getElementById: () => ({})}, syncContinuousNavigation() {},
             selectReadingChapter: () => {}, setBookTocActiveChapter: () => {},

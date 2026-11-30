@@ -123,8 +123,13 @@ test('chapter navigation waits before showing feedback and ignores superseded re
   const timers = new Map();
   const applied = [];
   const status = { hidden: true };
+  const contentAttributes = {};
   const retry = { hidden: true, focus() {} };
   const context = vm.createContext({
+    content: {
+      setAttribute(name, value) { contentAttributes[name] = value; },
+      removeAttribute(name) { delete contentAttributes[name]; }
+    },
     document: {getElementById: id => ({
       chapterNavigationStatus: status, chapterNavigationLoading: {}, chapterNavigationError: {},
       chapterNavigationRetry: retry
@@ -146,6 +151,7 @@ test('chapter navigation waits before showing feedback and ignores superseded re
     chapterScript.indexOf('    function applyReaderChapterResponse('));
   vm.runInContext(requestBookContent + source + '\nnavigateReaderChapter(1);', context);
   assert.equal(status.hidden, true);
+  assert.equal(contentAttributes['aria-busy'], 'true');
   for (const task of timers.values()) task();
   assert.equal(status.hidden, false);
   vm.runInContext('navigateReaderChapter(2);', context);
@@ -155,10 +161,12 @@ test('chapter navigation waits before showing feedback and ignores superseded re
   for (const task of timers.values()) task();
   requests[1].ontimeout();
   assert.equal(retry.hidden, false);
+  assert.equal(contentAttributes['aria-busy'], undefined);
   retry.onclick();
   requests[2].status = 200;
   requests[2].responseText = 'chapter 2';
   requests[2].onload();
   assert.deepEqual(applied, ['chapter 2']);
   assert.equal(status.hidden, true);
+  assert.equal(contentAttributes['aria-busy'], undefined);
 });
